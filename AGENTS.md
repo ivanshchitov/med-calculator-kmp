@@ -27,10 +27,10 @@ MedCalculator — приложение для расчёта педиатрич�
 
 ## Команды
 
-Запусти тесты:
+Запусти тесты на JVM:
 
 ```sh
-./gradlew :shared:allTests
+./gradlew :shared:testAndroidHostTest
 ```
 
 Собери Android debug:
@@ -77,7 +77,8 @@ shared/       общий код и UI
   androidMain/    Android actual: Room builder, DataStore, Locale, Koin, тема
   iosMain/        iOS actual: Room builder, DataStore, Locale, Koin, тема, MainViewController
   wasmJsMain/     web actual: JSON-репозиторий без Room, DataStore, Koin, точка входа
-  commonTest/     общие тесты
+  commonTest/     общие тесты: use cases, ViewModel
+  androidHostTest/ тесты data-слоя на JVM: импорт JSON, DatabaseInitializer
 ```
 
 Структура `commonMain`:
@@ -87,9 +88,10 @@ app/                 App, AppNavigation
 core/
   model/             Age, AgeUnit, Medication, DosageRegimen, Route, DosageUnit
   format/            formatAsDecimal
-  domain/            LocaleRepository, PreferencesRepository
-  data/              Locale, DataStore, PreferenceManager
+  domain/            LocaleRepository, PreferencesRepository, MedicationJsonSource
+  data/              locale, preferences, medications, InitializationState
   ui/                theme, components, format
+  platform/          expect/actual: needsManualKeyboardScroll, isWebPlatform
   di/                coreModule
 feature/
   calculation/       domain, presentation, di

@@ -21,7 +21,7 @@ The dosage regimens and calculation algorithms are based on official data from t
 
 ## Supported platforms
 - Android 9+ (RuStore).
-- iOS 18.2+.
+- iOS 18.6+.
 - Web: modern browsers with WebAssembly support. The PWA can be installed to the home screen and works offline.
 
 ## Tech Stack
