@@ -143,6 +143,12 @@ feature/about/
 
 ## Шаг 5. Модули Koin
 
+- [x] `coreModule`.
+- [x] `medicationsModule`.
+- [x] `calculationModule`.
+- [x] Платформенные модули данных.
+- [x] Запуск и расчёт проверены.
+
 **Файлы:**
 - Изменить: `di/Koin.kt`
 - Создать: `feature/medications/di/MedicationsModule.kt`

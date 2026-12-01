@@ -1,4 +1,4 @@
-package org.dishch.medcalculator.di
+package org.dishch.medcalculator.feature.medications.di
 
 import org.dishch.medcalculator.core.data.preferences.PreferenceManager
 import org.dishch.medcalculator.feature.medications.data.local.AppDatabase
