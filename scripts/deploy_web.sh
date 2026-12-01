@@ -144,7 +144,17 @@ aws_s3 sync "$DIST_DIR/" "s3://$YC_S3_BUCKET/" \
     --exclude "index.html" \
     --exclude "sw.js" \
     --exclude "precache-manifest.json" \
-    --exclude "manifest.json"
+    --exclude "manifest.json" \
+    --exclude "*.map" \
+    --exclude "*.LICENSE.txt"
+
+# Source maps and license bundles are build artifacts the browser never requests.
+# Remove their old objects from the bucket without touching any other keys.
+find "$DIST_DIR" -type f \( -name '*.map' -o -name '*.LICENSE.txt' \) -print0 |
+    while IFS= read -r -d '' file; do
+        key="${file#"$DIST_DIR"/}"
+        aws_s3 rm "s3://$YC_S3_BUCKET/$key" >/dev/null
+    done
 
 for file in index.html sw.js precache-manifest.json manifest.json; do
     [ -f "$DIST_DIR/$file" ] || continue
