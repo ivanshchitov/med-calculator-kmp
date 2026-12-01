@@ -23,11 +23,11 @@ import medcalculator.shared.generated.resources.calculate
 import medcalculator.shared.generated.resources.dosage_calculation
 import medcalculator.shared.generated.resources.mg_per_ml_format
 import org.dishch.medcalculator.domain.model.CalculationResults
-import org.dishch.medcalculator.domain.model.formattedDosage
 import org.dishch.medcalculator.ui.components.PrimaryButton
 import org.dishch.medcalculator.ui.components.cards.AgeCard
 import org.dishch.medcalculator.ui.components.cards.MedicationCard
 import org.dishch.medcalculator.ui.components.cards.WeightCard
+import org.dishch.medcalculator.ui.helpers.formattedDosage
 import org.dishch.medcalculator.ui.helpers.toMessage
 import org.dishch.medcalculator.ui.theme.AppDimens
 import org.jetbrains.compose.resources.stringResource

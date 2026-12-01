@@ -44,12 +44,11 @@ import medcalculator.shared.generated.resources.mg_format
 import medcalculator.shared.generated.resources.mg_per_ml_format
 import org.dishch.medcalculator.domain.model.DosageRegimen
 import org.dishch.medcalculator.domain.model.Medication
-import org.dishch.medcalculator.domain.model.formattedDosage
-import org.dishch.medcalculator.domain.model.formattedMaxSingleDose
 import org.dishch.medcalculator.domain.model.isFromKgValid
 import org.dishch.medcalculator.domain.model.isWeightRangeValid
 import org.dishch.medcalculator.ui.helpers.doseDisplayString
 import org.dishch.medcalculator.ui.helpers.formattedAgeRange
+import org.dishch.medcalculator.ui.helpers.formattedDosage
 import org.dishch.medcalculator.ui.helpers.formattedMaxSingleDose
 import org.dishch.medcalculator.ui.helpers.formattedWeightRange
 import org.dishch.medcalculator.ui.helpers.icon
