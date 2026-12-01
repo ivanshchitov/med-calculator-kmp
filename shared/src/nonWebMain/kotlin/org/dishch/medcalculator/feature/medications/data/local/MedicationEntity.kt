@@ -3,7 +3,7 @@ package org.dishch.medcalculator.feature.medications.data.local
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
+import org.dishch.medcalculator.core.model.Medication
 
 @Entity(tableName = "medications")
 data class MedicationEntity(

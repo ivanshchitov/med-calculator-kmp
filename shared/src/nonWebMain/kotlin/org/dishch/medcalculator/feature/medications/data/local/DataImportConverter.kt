@@ -1,7 +1,7 @@
 package org.dishch.medcalculator.feature.medications.data.local
 
-import org.dishch.medcalculator.feature.medications.domain.model.DosageUnit
-import org.dishch.medcalculator.feature.medications.domain.model.Route
+import org.dishch.medcalculator.core.model.DosageUnit
+import org.dishch.medcalculator.core.model.Route
 
 object DataImportConverter {
 

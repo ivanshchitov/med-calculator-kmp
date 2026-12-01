@@ -4,8 +4,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import org.dishch.medcalculator.feature.medications.data.local.MedicationDao
 import org.dishch.medcalculator.feature.medications.data.local.toDomain
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.Medication
 import org.dishch.medcalculator.core.domain.locale.LocaleRepository
 import org.dishch.medcalculator.feature.medications.domain.repository.MedicationRepository
 

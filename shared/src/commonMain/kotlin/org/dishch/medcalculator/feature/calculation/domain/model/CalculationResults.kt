@@ -2,9 +2,9 @@ package org.dishch.medcalculator.feature.calculation.domain.model
 
 import kotlinx.serialization.Serializable
 import org.dishch.medcalculator.core.model.AgeUnit
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
-import org.dishch.medcalculator.feature.medications.domain.model.Route
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.Medication
+import org.dishch.medcalculator.core.model.Route
 
 @Serializable
 data class CalculationResults(

@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.Medication
 import org.dishch.medcalculator.feature.medications.domain.usecase.GetDosageRegimensUseCase
 import org.dishch.medcalculator.feature.medications.domain.usecase.GetMedicationsUseCase
 

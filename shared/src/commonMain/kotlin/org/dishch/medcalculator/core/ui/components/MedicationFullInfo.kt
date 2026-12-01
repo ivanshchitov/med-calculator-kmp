@@ -1,4 +1,4 @@
-package org.dishch.medcalculator.feature.medications.presentation.components
+package org.dishch.medcalculator.core.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
@@ -42,16 +42,16 @@ import medcalculator.shared.generated.resources.maximum
 import medcalculator.shared.generated.resources.medication
 import medcalculator.shared.generated.resources.mg_format
 import medcalculator.shared.generated.resources.mg_per_ml_format
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
-import org.dishch.medcalculator.feature.medications.domain.model.isFromKgValid
-import org.dishch.medcalculator.feature.medications.domain.model.isWeightRangeValid
-import org.dishch.medcalculator.feature.medications.presentation.format.doseDisplayString
-import org.dishch.medcalculator.feature.medications.presentation.format.formattedAgeRange
-import org.dishch.medcalculator.feature.medications.presentation.format.formattedDosage
-import org.dishch.medcalculator.feature.medications.presentation.format.formattedMaxSingleDose
-import org.dishch.medcalculator.feature.medications.presentation.format.formattedWeightRange
-import org.dishch.medcalculator.feature.medications.presentation.format.icon
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.Medication
+import org.dishch.medcalculator.core.model.isFromKgValid
+import org.dishch.medcalculator.core.model.isWeightRangeValid
+import org.dishch.medcalculator.core.ui.format.doseDisplayString
+import org.dishch.medcalculator.core.ui.format.formattedAgeRange
+import org.dishch.medcalculator.core.ui.format.formattedDosage
+import org.dishch.medcalculator.core.ui.format.formattedMaxSingleDose
+import org.dishch.medcalculator.core.ui.format.formattedWeightRange
+import org.dishch.medcalculator.core.ui.format.icon
 import org.dishch.medcalculator.core.ui.format.toFormattedAgeLimit
 import org.dishch.medcalculator.core.ui.theme.AppColors
 import org.dishch.medcalculator.core.ui.theme.AppDimens

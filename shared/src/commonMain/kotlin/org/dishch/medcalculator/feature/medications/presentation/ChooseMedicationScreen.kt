@@ -23,7 +23,7 @@ import kotlinx.coroutines.yield
 import medcalculator.shared.generated.resources.Res
 import medcalculator.shared.generated.resources.choose_medication
 import medcalculator.shared.generated.resources.search
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
+import org.dishch.medcalculator.core.model.Medication
 import org.dishch.medcalculator.feature.medications.presentation.components.MedicationListItem
 import org.dishch.medcalculator.feature.medications.presentation.components.MedicationInfoBottomSheet
 import org.dishch.medcalculator.feature.medications.presentation.format.medicationAvatarColor

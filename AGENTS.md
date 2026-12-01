@@ -85,7 +85,7 @@ shared/       общий код и UI
 ```text
 app/                 App, AppNavigation
 core/
-  model/             Age, AgeUnit
+  model/             Age, AgeUnit, Medication, DosageRegimen, Route, DosageUnit
   format/            formatAsDecimal
   domain/            LocaleRepository, PreferencesRepository
   data/              Locale, DataStore, PreferenceManager
@@ -100,8 +100,8 @@ feature/
 Правило: общий код клади в `commonMain`. Room и всё, что зависит от Room, — в `nonWebMain`.
 Платформенный код — только в `androidMain`, `iosMain`, `wasmJsMain`.
 Web не использует Room. Не добавляй Room-код в `commonMain`.
-`core` не зависит от фич. `calculation` может зависеть от `medications.domain`.
-`medications` не зависит от `calculation`.
+`core` не зависит от фич. `calculation` может зависеть от `medications.domain`, но не от `medications.presentation`.
+`medications` не зависит от `calculation`. Общие модели препаратов и UI-компоненты бери из `core`.
 
 ## Архитектура
 
@@ -126,9 +126,8 @@ Compose Screen ▶ ViewModel ▶ UseCase ▶ Repository ▶ Room / medications.j
 
 ### Домен
 
-- `feature/medications/domain/model`: `Medication`, `DosageRegimen`, `Route`, `DosageUnit`.
+- `core/model`: `Age`, `AgeUnit`, функции возраста, `Medication`, `DosageRegimen`, `Route`, `DosageUnit`.
 - `feature/calculation/domain/model`: `CalculationResults`, `RouteCalculationResults`.
-- `core/model`: `AgeUnit`, функции возраста.
 - Интерфейсы репозиториев: `feature/medications/domain/repository`, `core/domain`.
 - Бизнес-логика: `feature/calculation/domain/usecase`, `feature/medications/domain/usecase`.
 
@@ -153,7 +152,7 @@ Use case — класс с `operator fun invoke`. Регистрируй его 
 - Импорт: `DatabaseInitializer.initializeDatabase`, конвертер `DataImportConverter`.
 - Версию данных передаёт `MedicationsDataModule`. Сам data-слой не читает `AppConfig`.
 - Маппинг Entity → Domain: функции `toDomain` в файлах Entity.
-- `Route` и `DosageUnit` живут только в domain. В data их нет.
+- `Route` и `DosageUnit` живут только в `core.model`. В data их нет.
 - Язык названия препарата выбирает `LocaleRepository`: `ru` — русское имя, иначе латинское.
 
 При изменении схемы Room:

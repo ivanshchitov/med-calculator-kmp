@@ -1,4 +1,4 @@
-package org.dishch.medcalculator.feature.medications.presentation.components
+package org.dishch.medcalculator.core.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -14,10 +14,8 @@ import androidx.compose.ui.unit.dp
 import medcalculator.shared.generated.resources.Res
 import medcalculator.shared.generated.resources.administration_routes
 import medcalculator.shared.generated.resources.ic_syringe
-import org.dishch.medcalculator.feature.medications.domain.model.Route
-import org.dishch.medcalculator.core.ui.components.AppSegmentedButton
-import org.dishch.medcalculator.core.ui.components.AppSegmentedButtonRow
-import org.dishch.medcalculator.feature.medications.presentation.format.labelRes
+import org.dishch.medcalculator.core.model.Route
+import org.dishch.medcalculator.core.ui.format.labelRes
 import org.dishch.medcalculator.core.ui.theme.AppColors
 import org.dishch.medcalculator.core.ui.theme.AppDimens
 import org.dishch.medcalculator.core.ui.theme.MedCalculatorAppTheme

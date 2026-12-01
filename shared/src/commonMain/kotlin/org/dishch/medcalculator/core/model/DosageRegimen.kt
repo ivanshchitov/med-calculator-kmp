@@ -1,4 +1,4 @@
-package org.dishch.medcalculator.feature.medications.domain.model
+package org.dishch.medcalculator.core.model
 
 import kotlinx.serialization.Serializable
 

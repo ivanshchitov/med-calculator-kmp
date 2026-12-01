@@ -5,9 +5,9 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.DosageUnit
-import org.dishch.medcalculator.feature.medications.domain.model.Route
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.DosageUnit
+import org.dishch.medcalculator.core.model.Route
 
 @Entity(
     tableName = "dosage_regimens",
