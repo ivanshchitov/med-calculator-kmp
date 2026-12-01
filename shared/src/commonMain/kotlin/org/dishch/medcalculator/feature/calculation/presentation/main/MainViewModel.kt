@@ -127,6 +127,7 @@ class MainViewModel(
                 it.code is ValidationErrorCode.WeightTooLow
             },
             isCalculationEnabled = validationState.isValid &&
+                !next.initializationError &&
                 next.selectedMedication != null &&
                 next.dosageRegimens.isNotEmpty()
         )

@@ -108,6 +108,7 @@ class MainViewModelTest {
         advanceUntilIdle()
 
         assertTrue(viewModel.uiState.value.initializationError)
+        assertFalse(viewModel.uiState.value.isCalculationEnabled)
     }
 
     private fun createViewModel(
