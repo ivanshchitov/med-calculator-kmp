@@ -2,12 +2,6 @@ package org.dishch.medcalculator.core.platform
 
 import kotlinx.browser.window
 
-class WasmPlatform : Platform {
-    override val name: String = "Web (WasmJS)"
-}
-
-actual fun getPlatform(): Platform = WasmPlatform()
-
 actual fun needsManualKeyboardScroll(): Boolean {
     val navigator = window.navigator
     val userAgent = navigator.userAgent
