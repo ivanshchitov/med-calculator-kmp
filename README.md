@@ -49,26 +49,15 @@ The dosage regimens and calculation algorithms are based on official data from t
             - `files`: Contains `medications.json` — the medications data source.
             - `values`: Localization strings (`strings.xml`).
         - `kotlin/org/dishch/medcalculator`:
-            - `data`:
-                - `local`: Room KMP database, DAOs, and Entity definitions.
-                - `repository`: Implementations of domain repositories.
-                - `PreferenceManager.kt`: DataStore-based preference management.
-            - `di`: Koin modules for dependency injection.
-            - `domain`:
-                - `model`: Pure Kotlin data classes (Medication, CalculationResult, DosageRule).
-                - `repository`: Abstract interfaces defining data operations.
-                - `usecase`: Core business logic (e.g., calculations, filtering medications).
-            - `ui`:
-                - `components`: Reusable UI elements (custom cards like `WeightCard`, input fields, list items).
-                - `helpers`: UI formatters and presentation logic.
-                - `screens`: Feature-based UI modules (Main, Choose Medication, Results, About).
-                - `theme`: Material 3 design system implementation (Color, Type, Shape).
-            - `AppNavigation.kt`: Navigation graph and route definitions using Compose Navigation.
-            - `App.kt`: Root Composable for the application.
+            - `app`: Root Composable and navigation graph.
+            - `core`: Shared models, formatting, preferences, theme, and UI primitives.
+            - `feature/calculation`: Calculation models, use cases, main and results screens.
+            - `feature/medications`: Medication domain, Room/JSON data, and selection UI.
+            - `feature/about`: About screen.
     - `androidMain`: Android-specific implementations (database driver, platform resources, update flow).
     - `iosMain`: iOS-specific implementations and native interop.
     - `wasmJsMain`: Web entry point (`Main.kt`), `index.html`, `manifest.json`, `sw.js`, PWA icons, and the webpack dev-server config.
-    - `nonWebMain`: Data layer shared by Android and iOS (Room).
+    - `nonWebMain`: Room database shared by Android and iOS.
 - `scripts/deploy_web.sh`: builds the web distribution and uploads it to Object Storage.
 - `.env.template`: deployment configuration template. Real secrets live in the gitignored `.env`.
 
