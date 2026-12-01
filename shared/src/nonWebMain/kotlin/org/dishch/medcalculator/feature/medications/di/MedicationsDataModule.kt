@@ -27,6 +27,7 @@ suspend fun initializeNonWebData(koin: Koin) {
         initializeDatabase(
             database = koin.get<AppDatabase>(),
             preferenceManager = koin.get<PreferenceManager>(),
+            jsonSource = koin.get(),
             currentVersion = AppConfig.VERSION_CODE
         ).getOrThrow()
     }.onFailure { error ->

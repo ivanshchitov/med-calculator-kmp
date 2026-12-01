@@ -2,13 +2,12 @@ package org.dishch.medcalculator.feature.medications.data.local
 
 import androidx.room.useWriterConnection
 import kotlinx.serialization.json.Json
-import org.jetbrains.compose.resources.ExperimentalResourceApi
-import medcalculator.shared.generated.resources.Res
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.dishch.medcalculator.core.data.preferences.PreferenceManager
+import org.dishch.medcalculator.core.domain.medications.MedicationJsonSource
 import kotlin.Unit
 
 private val json = Json { ignoreUnknownKeys = true }
@@ -16,6 +15,7 @@ private val json = Json { ignoreUnknownKeys = true }
 suspend fun initializeDatabase(
     database: AppDatabase,
     preferenceManager: PreferenceManager,
+    jsonSource: MedicationJsonSource,
     currentVersion: Long
 ): Result<Unit> = runCatching {
     val storedVersion = preferenceManager.currentStoredVersion.first()
@@ -24,7 +24,7 @@ suspend fun initializeDatabase(
         return@runCatching
 
     withContext(Dispatchers.IO) {
-        val dataJson = loadJsonResource("files/medications.json")
+        val dataJson = json.decodeFromString<MedicationsDataJson>(jsonSource.readText())
         val (medications, dosageRegimens) = DataImportConverter.convert(dataJson)
         database.useWriterConnection {
             database.getMedicationDao().replaceMedicationData(
@@ -36,8 +36,3 @@ suspend fun initializeDatabase(
         preferenceManager.updateCurrentStoredVersion(currentVersion)
     }
 }
-
-// Helper to reduce boilerplate code
-@OptIn(ExperimentalResourceApi::class)
-private suspend inline fun loadJsonResource(path: String): MedicationsDataJson =
-    json.decodeFromString(Res.readBytes(path).decodeToString())

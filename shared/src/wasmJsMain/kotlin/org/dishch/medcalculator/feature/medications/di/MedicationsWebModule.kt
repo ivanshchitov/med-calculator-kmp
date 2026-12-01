@@ -6,5 +6,5 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val medicationsWebModule = module {
-    single { WebMedicationRepository(get()) } bind MedicationRepository::class
+    single { WebMedicationRepository(get(), get()) } bind MedicationRepository::class
 }
