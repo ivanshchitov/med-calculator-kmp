@@ -137,15 +137,21 @@ fun AboutScreen(
             )
 
             // Authors Card
-//            AboutInfoCard(
-//                icon = Icons.Default.People,
-//                title = stringResource(Res.string.authors_title),
-//                content = {
-//                    AuthorItem()
-//                    Spacer(modifier = Modifier.height(AppDimens.SpacingSmall))
-//                    AuthorItem()
-//                }
-//            )
+            AboutInfoCard(
+                icon = Icons.Filled.People,
+                title = stringResource(Res.string.authors_title),
+                content = {
+                    AuthorItem(
+                        name = stringResource(Res.string.author_daria_name),
+                        role = stringResource(Res.string.author_med_consultant_role)
+                    )
+                    HorizontalDivider(color = AppColors.Border.copy(alpha = 0.5f))
+                    AuthorItem(
+                        name = stringResource(Res.string.author_ivan_name),
+                        role = stringResource(Res.string.author_developer_role)
+                    )
+                }
+            )
 
             // Data Sources Card
             AboutInfoCard(
@@ -220,7 +226,11 @@ private fun AboutInfoCard(
 
 @Composable
 private fun AuthorItem(name: String, role: String) {
-    Column {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = AppDimens.SpacingMediumSmall, vertical = AppDimens.SpacingSmall)
+    ) {
         Text(
             text = name,
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),

@@ -61,6 +61,8 @@
     <string name="authors_title">Authors</string>
     <string name="author_developer_role">Development and support</string>
     <string name="author_med_consultant_role">Medical consultant</string>
+    <string name="author_daria_name">Daria Shchitova</string>
+    <string name="author_ivan_name">Ivan Shchitov</string>
     <string name="data_sources_title">Data sources</string>
     <string name="source_grls">State Register of Medicines</string>
     <string name="source_geotar">GEOTAR Pharmaceuticals Reference</string>
