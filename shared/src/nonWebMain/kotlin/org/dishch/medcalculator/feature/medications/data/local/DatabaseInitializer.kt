@@ -1,6 +1,5 @@
 package org.dishch.medcalculator.feature.medications.data.local
 
-import MedCalculator.shared.AppConfig
 import androidx.room.useWriterConnection
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -16,9 +15,9 @@ private val json = Json { ignoreUnknownKeys = true }
 
 suspend fun initializeDatabase(
     database: AppDatabase,
-    preferenceManager: PreferenceManager
+    preferenceManager: PreferenceManager,
+    currentVersion: Long
 ): Result<Unit> = runCatching {
-    val currentVersion = AppConfig.VERSION_CODE
     val storedVersion = preferenceManager.currentStoredVersion.first()
 
     if (storedVersion >= currentVersion)
@@ -28,7 +27,7 @@ suspend fun initializeDatabase(
         val dataJson = loadJsonResource("files/medications.json")
         val (medications, dosageRegimens) = DataImportConverter.convert(dataJson)
         database.useWriterConnection {
-            database.replaceMedicationData(
+            database.getMedicationDao().replaceMedicationData(
                 medications,
                 dosageRegimens
             )

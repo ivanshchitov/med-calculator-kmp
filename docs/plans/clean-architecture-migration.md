@@ -164,6 +164,13 @@ feature/about/
 
 ## Шаг 6. Чистка data-слоя
 
+- [x] Один `Route` и один `DosageUnit` в domain.
+- [x] Ручной маппинг enum удалён.
+- [x] Версия данных передаётся в `initializeDatabase`.
+- [x] `AppConfig` убран из data-слоя.
+- [x] Дубль `replaceMedicationData` удалён.
+- [x] Компиляция Android, wasmJs и iosX64 проверена.
+
 **Файлы:**
 - Изменить: `feature/medications/data/local/DosageRegimenEntity.kt`
 - Изменить: `feature/medications/data/local/RouteUnitMappers.kt`

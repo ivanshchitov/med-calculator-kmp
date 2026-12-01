@@ -1,6 +1,8 @@
 package org.dishch.medcalculator.feature.medications.data.local
 
 import androidx.room.TypeConverter
+import org.dishch.medcalculator.feature.medications.domain.model.DosageUnit
+import org.dishch.medcalculator.feature.medications.domain.model.Route
 
 class RouteTypeConverter {
 
