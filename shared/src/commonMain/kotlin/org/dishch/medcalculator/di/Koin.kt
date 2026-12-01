@@ -14,6 +14,7 @@ import org.dishch.medcalculator.feature.calculation.domain.usecase.SaveStateUseC
 import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidateInputUseCase
 import org.dishch.medcalculator.feature.medications.presentation.ChooseMedicationViewModel
 import org.dishch.medcalculator.feature.calculation.presentation.main.MainViewModel
+import org.dishch.medcalculator.feature.calculation.presentation.results.CalculationResultsViewModel
 import org.koin.core.Koin
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -65,6 +66,7 @@ val useCaseModule = module {
 val viewModelModule = module {
     viewModelOf(::ChooseMedicationViewModel)
     viewModelOf(::MainViewModel)
+    viewModelOf(::CalculationResultsViewModel)
 }
 
 val preferenceModule = module {

@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
@@ -25,6 +26,7 @@ import medcalculator.shared.generated.resources.search
 import org.dishch.medcalculator.feature.medications.domain.model.Medication
 import org.dishch.medcalculator.feature.medications.presentation.components.MedicationListItem
 import org.dishch.medcalculator.feature.medications.presentation.components.MedicationInfoBottomSheet
+import org.dishch.medcalculator.feature.medications.presentation.format.medicationAvatarColor
 import org.dishch.medcalculator.core.ui.theme.AppColors
 import org.dishch.medcalculator.core.ui.theme.AppDimens
 import org.dishch.medcalculator.core.ui.theme.MedCalculatorAppTheme
@@ -39,12 +41,10 @@ fun ChooseMedicationScreen(
     onBack: () -> Unit,
     viewModel: ChooseMedicationViewModel = koinViewModel()
 ) {
-    val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
-    val filteredMedications by viewModel.filteredMedications.collectAsStateWithLifecycle()
-    val showInfo by viewModel.showInfo.collectAsStateWithLifecycle()
-    val selectedMedication by viewModel.selectedMedication.collectAsStateWithLifecycle()
-    val selectedMedicationColor by viewModel.selectedMedicationColor.collectAsStateWithLifecycle()
-    val regimens by viewModel.regimens.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val selectedMedicationColor = remember(uiState.selectedMedication) {
+        uiState.selectedMedication?.let { medicationAvatarColor(it.name) } ?: Color.Transparent
+    }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -80,11 +80,11 @@ fun ChooseMedicationScreen(
         containerColor = MaterialTheme.colorScheme.background
     ) { padding ->
 
-        if (showInfo) {
+        if (uiState.showInfo) {
             MedicationInfoBottomSheet(
-                medication = selectedMedication!!,
+                medication = uiState.selectedMedication!!,
                 avatarColor = selectedMedicationColor,
-                regimens = regimens,
+                regimens = uiState.regimens,
                 sheetState = sheetState,
                 onDismiss = {
                     focusManager.clearFocus()
@@ -101,7 +101,7 @@ fun ChooseMedicationScreen(
                 .padding(bottom = AppDimens.SpacingMedium)
         ) {
             OutlinedTextField(
-                value = searchQuery,
+                value = uiState.searchQuery,
                 onValueChange = viewModel::onSearchQueryChange,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -127,16 +127,16 @@ fun ChooseMedicationScreen(
                 shape = RoundedCornerShape(AppDimens.CornerMediumSmall)
             ) {
                 LazyColumn {
-                    itemsIndexed(filteredMedications) { index, medication ->
+                    itemsIndexed(uiState.filteredMedications) { index, medication ->
                         MedicationListItem(
                             medication = medication,
                             onClick = { onMedicationSelected(medication) },
-                            onInfoClick = { color ->
+                            onInfoClick = {
                                 focusManager.clearFocus()
-                                viewModel.onInfoClick(medication, color)
+                                viewModel.onInfoClick(medication)
                             }
                         )
-                        if (index < filteredMedications.lastIndex) {
+                        if (index < uiState.filteredMedications.lastIndex) {
                             HorizontalDivider(
                                 modifier = Modifier.padding(horizontal = AppDimens.SpacingMedium),
                                 thickness = AppDimens.CardBorderWidth / 2,
