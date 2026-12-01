@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import medcalculator.shared.generated.resources.*
@@ -32,11 +33,14 @@ import medcalculator.shared.generated.resources.app_name
 import medcalculator.shared.generated.resources.ic_syringe
 import org.dishch.medcalculator.feature.calculation.presentation.results.components.CalculationWarningCard
 import org.dishch.medcalculator.feature.calculation.presentation.results.components.ResultCard
+import org.dishch.medcalculator.core.platform.isWebPlatform
 import org.dishch.medcalculator.core.ui.theme.AppColors
 import org.dishch.medcalculator.core.ui.theme.AppDimens
 import org.dishch.medcalculator.core.ui.theme.MedCalculatorAppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+
+private const val WEB_VERSION_URL = "https://medcalculatorapp.ru"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -133,6 +137,22 @@ fun AboutScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = AppColors.TextPrimary
                     )
+                    if (!isWebPlatform) {
+                        Spacer(modifier = Modifier.height(AppDimens.SpacingSmall))
+                        Column(modifier = Modifier.padding(horizontal = AppDimens.SpacingMediumSmall)) {
+                            Text(
+                                text = stringResource(Res.string.about_web_version_text),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = AppColors.TextPrimary
+                            )
+                            Text(
+                                modifier = Modifier.clickable { uriHandler.openUri(WEB_VERSION_URL) },
+                                text = WEB_VERSION_URL,
+                                style = MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.Underline),
+                                color = AppColors.Primary
+                            )
+                        }
+                    }
                 }
             )
 

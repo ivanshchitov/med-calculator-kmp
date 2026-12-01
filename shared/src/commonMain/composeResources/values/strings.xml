@@ -58,6 +58,7 @@
     <string name="version_format">Version %1$s (%2$d)</string>
     <string name="about_description_title">About app</string>
     <string name="about_description_text">MedCalculator is a tool for calculating pediatric medication dosages based on the patient's age and weight. Dosage regimens and calculation algorithms are based on official data from state registries.</string>
+    <string name="about_web_version_text">There is also a web version of the app:</string>
     <string name="authors_title">Authors</string>
     <string name="author_developer_role">Development and support</string>
     <string name="author_med_consultant_role">Medical consultant</string>

@@ -2,6 +2,8 @@ package org.dishch.medcalculator.core.platform
 
 import kotlinx.browser.window
 
+actual val isWebPlatform: Boolean = true
+
 actual fun needsManualKeyboardScroll(): Boolean {
     val navigator = window.navigator
     val userAgent = navigator.userAgent
