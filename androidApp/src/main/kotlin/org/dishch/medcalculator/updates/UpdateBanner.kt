@@ -30,9 +30,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.dishch.medcalculator.R
-import org.dishch.medcalculator.ui.theme.AppColors
-import org.dishch.medcalculator.ui.theme.AppDimens
-import org.dishch.medcalculator.ui.theme.MedCalculatorAppTheme
+import org.dishch.medcalculator.core.ui.theme.AppColors
+import org.dishch.medcalculator.core.ui.theme.AppDimens
+import org.dishch.medcalculator.core.ui.theme.MedCalculatorAppTheme
 import kotlin.math.roundToInt
 
 @Composable

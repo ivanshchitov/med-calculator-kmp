@@ -1,7 +1,7 @@
 package org.dishch.medcalculator.di
 
-import org.dishch.medcalculator.data.createDataStore
-import org.dishch.medcalculator.data.local.getDatabaseBuilder
+import org.dishch.medcalculator.core.data.preferences.createDataStore
+import org.dishch.medcalculator.feature.medications.data.local.getDatabaseBuilder
 import org.koin.core.Koin
 import org.koin.dsl.module
 
