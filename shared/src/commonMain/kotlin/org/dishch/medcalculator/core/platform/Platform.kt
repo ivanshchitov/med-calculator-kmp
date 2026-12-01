@@ -5,3 +5,6 @@ package org.dishch.medcalculator.core.platform
  * Android Chrome and native targets handle this themselves.
  */
 expect fun needsManualKeyboardScroll(): Boolean
+
+/** Web build must not advertise itself as a separate web version. */
+expect val isWebPlatform: Boolean
