@@ -3,6 +3,7 @@ package org.dishch.medcalculator
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
 import kotlinx.browser.document
+import org.dishch.medcalculator.app.App
 import org.dishch.medcalculator.di.initKoin
 import org.w3c.dom.HTMLElement
 

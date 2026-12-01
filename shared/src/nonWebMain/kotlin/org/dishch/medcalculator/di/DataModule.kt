@@ -1,11 +1,11 @@
 package org.dishch.medcalculator.di
 
-import org.dishch.medcalculator.data.PreferenceManager
-import org.dishch.medcalculator.data.local.AppDatabase
-import org.dishch.medcalculator.data.local.getRoomDatabase
-import org.dishch.medcalculator.data.local.initializeDatabase
-import org.dishch.medcalculator.data.repository.MedicationRepositoryImpl
-import org.dishch.medcalculator.domain.repository.MedicationRepository
+import org.dishch.medcalculator.core.data.preferences.PreferenceManager
+import org.dishch.medcalculator.feature.medications.data.local.AppDatabase
+import org.dishch.medcalculator.feature.medications.data.local.getRoomDatabase
+import org.dishch.medcalculator.feature.medications.data.local.initializeDatabase
+import org.dishch.medcalculator.feature.medications.data.repository.MedicationRepositoryImpl
+import org.dishch.medcalculator.feature.medications.domain.repository.MedicationRepository
 import org.koin.core.Koin
 import org.koin.core.module.Module
 import org.koin.dsl.bind

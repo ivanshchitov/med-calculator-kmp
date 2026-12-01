@@ -95,6 +95,11 @@
 
 ## Шаг 3. Перекладка по фичам
 
+- [x] `app`, `core`, `feature/about`, `feature/medications`, `feature/calculation`.
+- [x] Room и web-репозиторий в `feature/medications/data`.
+- [x] Импорты обновлены.
+- [x] Сборка и сценарии `UC-01`, `UC-02`, `UC-03`, `UC-06` проверены.
+
 **Целевые пакеты:**
 
 ```text
