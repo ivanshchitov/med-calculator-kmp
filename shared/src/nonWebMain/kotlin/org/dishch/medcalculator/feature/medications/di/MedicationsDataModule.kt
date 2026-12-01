@@ -1,5 +1,6 @@
 package org.dishch.medcalculator.feature.medications.di
 
+import MedCalculator.shared.AppConfig
 import org.dishch.medcalculator.core.data.preferences.PreferenceManager
 import org.dishch.medcalculator.feature.medications.data.local.AppDatabase
 import org.dishch.medcalculator.feature.medications.data.local.getRoomDatabase
@@ -25,7 +26,8 @@ suspend fun initializeNonWebData(koin: Koin) {
     runCatching {
         initializeDatabase(
             database = koin.get<AppDatabase>(),
-            preferenceManager = koin.get<PreferenceManager>()
+            preferenceManager = koin.get<PreferenceManager>(),
+            currentVersion = AppConfig.VERSION_CODE
         ).getOrThrow()
     }.onFailure { error ->
         println("Database initialization failed: ${error.stackTraceToString()}")

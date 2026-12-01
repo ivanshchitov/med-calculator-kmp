@@ -5,7 +5,6 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.room.TypeConverters
-import androidx.room.Transaction
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -21,14 +20,6 @@ import kotlinx.coroutines.IO
 @ConstructedBy(AppDatabaseConstructor::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun getMedicationDao(): MedicationDao
-
-    @Transaction
-    suspend fun replaceMedicationData(
-        medications: List<MedicationEntity>,
-        regimens: List<DosageRegimenEntity>
-    ) {
-        getMedicationDao().replaceMedicationData(medications, regimens)
-    }
 }
 
 // The Room compiler generates the `actual` implementations.

@@ -1,5 +1,8 @@
 package org.dishch.medcalculator.feature.medications.data.local
 
+import org.dishch.medcalculator.feature.medications.domain.model.DosageUnit
+import org.dishch.medcalculator.feature.medications.domain.model.Route
+
 object DataImportConverter {
 
     fun convert(json: MedicationsDataJson): Pair<List<MedicationEntity>, List<DosageRegimenEntity>> {

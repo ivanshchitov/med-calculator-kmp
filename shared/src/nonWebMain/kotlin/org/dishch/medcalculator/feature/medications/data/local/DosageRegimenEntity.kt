@@ -6,9 +6,8 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-
-enum class Route { IV, IM, SC }
-enum class DosageUnit { MG, MG_PER_KG }
+import org.dishch.medcalculator.feature.medications.domain.model.DosageUnit
+import org.dishch.medcalculator.feature.medications.domain.model.Route
 
 @Entity(
     tableName = "dosage_regimens",
@@ -47,7 +46,7 @@ fun DosageRegimenEntity.toDomain(): DosageRegimen =
         minDose = doseMin,
         maxDose = doseMax,
         maxDoseMg = maxDoseMg,
-        route = route.toDomain(),
-        dosageUnit = dosageUnit.toDomain(),
+        route = route,
+        dosageUnit = dosageUnit,
         medicationId = medicationId,
     )
