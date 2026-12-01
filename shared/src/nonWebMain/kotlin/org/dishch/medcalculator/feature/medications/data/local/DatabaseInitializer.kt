@@ -18,21 +18,40 @@ suspend fun initializeDatabase(
     jsonSource: MedicationJsonSource,
     currentVersion: Long
 ): Result<Unit> = runCatching {
-    val storedVersion = preferenceManager.currentStoredVersion.first()
+    importMedicationData(
+        storedVersion = preferenceManager.currentStoredVersion.first(),
+        currentVersion = currentVersion,
+        loadJson = {
+            withContext(Dispatchers.IO) {
+                json.decodeFromString<MedicationsDataJson>(jsonSource.readText())
+            }
+        },
+        replaceData = { medications, dosageRegimens ->
+            database.useWriterConnection {
+                database.getMedicationDao().replaceMedicationData(
+                    medications,
+                    dosageRegimens
+                )
+            }
+        },
+        updateVersion = {
+            preferenceManager.updateCurrentStoredVersion(currentVersion)
+        }
+    ).getOrThrow()
+}
 
+internal suspend fun importMedicationData(
+    storedVersion: Long,
+    currentVersion: Long,
+    loadJson: suspend () -> MedicationsDataJson,
+    replaceData: suspend (List<MedicationEntity>, List<DosageRegimenEntity>) -> Unit,
+    updateVersion: suspend () -> Unit
+): Result<Unit> = runCatching {
     if (storedVersion >= currentVersion)
         return@runCatching
 
-    withContext(Dispatchers.IO) {
-        val dataJson = json.decodeFromString<MedicationsDataJson>(jsonSource.readText())
-        val (medications, dosageRegimens) = DataImportConverter.convert(dataJson)
-        database.useWriterConnection {
-            database.getMedicationDao().replaceMedicationData(
-                medications,
-                dosageRegimens
-            )
-        }
-
-        preferenceManager.updateCurrentStoredVersion(currentVersion)
-    }
+    val dataJson = loadJson()
+    val (medications, dosageRegimens) = DataImportConverter.convert(dataJson)
+    replaceData(medications, dosageRegimens)
+    updateVersion()
 }
