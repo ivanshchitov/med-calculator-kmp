@@ -2,8 +2,8 @@ package org.dishch.medcalculator.feature.calculation.domain.usecase
 
 import org.dishch.medcalculator.core.model.AgeUnit
 import org.dishch.medcalculator.feature.calculation.domain.model.CalculationResults
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.Medication
 
 class CalculateAndSaveUseCase(
     private val calculationUseCase: CalculationUseCase,

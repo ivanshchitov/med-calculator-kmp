@@ -19,8 +19,8 @@ import androidx.compose.ui.text.font.FontWeight
 import medcalculator.shared.generated.resources.Res
 import medcalculator.shared.generated.resources.medication_info_description
 import medcalculator.shared.generated.resources.mg_per_ml_format
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
-import org.dishch.medcalculator.feature.medications.presentation.format.formattedDosage
+import org.dishch.medcalculator.core.model.Medication
+import org.dishch.medcalculator.core.ui.format.formattedDosage
 import org.dishch.medcalculator.feature.medications.presentation.format.medicationAvatarColor
 import org.dishch.medcalculator.core.ui.theme.AppColors
 import org.dishch.medcalculator.core.ui.theme.AppDimens

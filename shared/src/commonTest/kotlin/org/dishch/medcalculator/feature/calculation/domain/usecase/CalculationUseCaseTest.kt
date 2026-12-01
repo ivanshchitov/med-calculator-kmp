@@ -1,10 +1,10 @@
 package org.dishch.medcalculator.feature.calculation.domain.usecase
 
 import org.dishch.medcalculator.core.model.AgeUnit
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.DosageUnit
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
-import org.dishch.medcalculator.feature.medications.domain.model.Route
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.DosageUnit
+import org.dishch.medcalculator.core.model.Medication
+import org.dishch.medcalculator.core.model.Route
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

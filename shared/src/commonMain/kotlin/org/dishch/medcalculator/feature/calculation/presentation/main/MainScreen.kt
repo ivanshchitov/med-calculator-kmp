@@ -27,7 +27,7 @@ import org.dishch.medcalculator.core.ui.components.PrimaryButton
 import org.dishch.medcalculator.feature.calculation.presentation.main.components.AgeCard
 import org.dishch.medcalculator.feature.calculation.presentation.main.components.MedicationCard
 import org.dishch.medcalculator.feature.calculation.presentation.main.components.WeightCard
-import org.dishch.medcalculator.feature.medications.presentation.format.formattedDosage
+import org.dishch.medcalculator.core.ui.format.formattedDosage
 import org.dishch.medcalculator.feature.calculation.presentation.format.toMessage
 import org.dishch.medcalculator.core.ui.theme.AppDimens
 import org.jetbrains.compose.resources.stringResource

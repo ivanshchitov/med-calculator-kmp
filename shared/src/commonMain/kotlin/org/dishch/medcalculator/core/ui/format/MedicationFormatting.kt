@@ -1,6 +1,6 @@
-package org.dishch.medcalculator.feature.medications.presentation.format
+package org.dishch.medcalculator.core.ui.format
 
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
+import org.dishch.medcalculator.core.model.Medication
 import org.dishch.medcalculator.core.format.formatAsDecimal
 
 val Medication.formattedDosage: String

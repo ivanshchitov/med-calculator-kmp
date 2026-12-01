@@ -1,4 +1,4 @@
-package org.dishch.medcalculator.feature.medications.presentation.format
+package org.dishch.medcalculator.core.ui.format
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChildFriendly
@@ -18,12 +18,10 @@ import org.dishch.medcalculator.core.format.formatAsDecimal
 import org.dishch.medcalculator.core.model.ADULT_AGE_MONTHS
 import org.dishch.medcalculator.core.model.isYears
 import org.dishch.medcalculator.core.model.toAge
-import org.dishch.medcalculator.core.ui.format.toAgePluralsString
-import org.dishch.medcalculator.core.ui.format.toFormattedAgeLimit
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.DosageUnit
-import org.dishch.medcalculator.feature.medications.domain.model.isFromKgValid
-import org.dishch.medcalculator.feature.medications.domain.model.isWeightRangeValid
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.DosageUnit
+import org.dishch.medcalculator.core.model.isFromKgValid
+import org.dishch.medcalculator.core.model.isWeightRangeValid
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

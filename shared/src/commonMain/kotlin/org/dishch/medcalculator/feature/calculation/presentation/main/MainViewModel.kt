@@ -16,8 +16,8 @@ import org.dishch.medcalculator.feature.calculation.domain.usecase.CalculateAndS
 import org.dishch.medcalculator.feature.medications.domain.usecase.GetDosageRegimensUseCase
 import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidateInputUseCase
 import org.dishch.medcalculator.feature.calculation.domain.model.CalculationResults
-import org.dishch.medcalculator.feature.medications.domain.model.DosageRegimen
-import org.dishch.medcalculator.feature.medications.domain.model.Medication
+import org.dishch.medcalculator.core.model.DosageRegimen
+import org.dishch.medcalculator.core.model.Medication
 import org.dishch.medcalculator.core.domain.preferences.PreferencesRepository
 import org.dishch.medcalculator.feature.medications.domain.usecase.GetMedicationByIdUseCase
 import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidationError
