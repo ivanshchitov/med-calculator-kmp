@@ -1,18 +1,9 @@
 package org.dishch.medcalculator.domain.usecase
 
-import medcalculator.shared.generated.resources.Res
-import medcalculator.shared.generated.resources.min_months_supporting_text
-import medcalculator.shared.generated.resources.min_weight_supporting_text
-import medcalculator.shared.generated.resources.min_years_supporting_text
-import medcalculator.shared.generated.resources.weight_supporting_text
+import org.dishch.medcalculator.core.model.ONE_YEAR_MONTHS
+import org.dishch.medcalculator.core.model.isYears
+import org.dishch.medcalculator.core.model.toAge
 import org.dishch.medcalculator.domain.model.AgeUnit
-import org.dishch.medcalculator.formatAsDecimal
-import org.dishch.medcalculator.ui.helpers.ONE_YEAR_MONTHS
-import org.dishch.medcalculator.ui.helpers.isYears
-import org.dishch.medcalculator.ui.helpers.supportingText
-import org.dishch.medcalculator.ui.helpers.toAge
-import org.jetbrains.compose.resources.PluralStringResource
-import org.jetbrains.compose.resources.StringResource
 import kotlin.text.isBlank
 
 data class ValidationState(
@@ -28,22 +19,11 @@ sealed interface ValidationErrorCode {
     object YearsTooLow : ValidationErrorCode
 }
 
-sealed interface ValidationMessage {
-    data class Single(
-        val resource: StringResource,
-        val arg: Any
-    ) : ValidationMessage
-
-    data class Plural(
-        val resource: PluralStringResource,
-        val quantity: Int,
-        val arg: Any
-    ) : ValidationMessage
-}
-
 data class ValidationError(
     val code: ValidationErrorCode,
-    val validationMessage: ValidationMessage,
+    val minWeight: Double? = null,
+    val minMonths: Int = 0,
+    val ageUnit: AgeUnit? = null,
 )
 
 class ValidateInputUseCase {
@@ -72,20 +52,14 @@ class ValidateInputUseCase {
         val isWeightInputIncorrect = weightString.isBlank() || weight == 0.0 || weight > 150.0
         if (isWeightLessThanMin) {
             return listOf(ValidationError(
-                ValidationErrorCode.WeightTooLow,
-                ValidationMessage.Single(
-                    Res.string.min_weight_supporting_text,
-                    minWeight.formatAsDecimal()
-                )
+                code = ValidationErrorCode.WeightTooLow,
+                minWeight = minWeight
             ))
         }
         if (isWeightInputIncorrect) {
             return listOf(ValidationError(
-                ValidationErrorCode.InvalidWeightFormat,
-                ValidationMessage.Single(
-                    Res.string.weight_supporting_text,
-                    (minWeight ?: 1.0).formatAsDecimal()
-                )
+                code = ValidationErrorCode.InvalidWeightFormat,
+                minWeight = minWeight ?: 1.0
             ))
         }
         return emptyList()
@@ -101,32 +75,22 @@ class ValidateInputUseCase {
         if (isAgeLessThanMin) {
             return if (minMonths.isYears()) {
                 listOf(ValidationError(
-                ValidationErrorCode.YearsTooLow,
-                    ValidationMessage.Plural(
-                        Res.plurals.min_years_supporting_text,
-                        minMonths.toAge().coerceAtLeast(1),
-                        minMonths.toAge().coerceAtLeast(1)
-                    )
+                    code = ValidationErrorCode.YearsTooLow,
+                    minMonths = minMonths
                 ))
             } else {
                 listOf(ValidationError(
-                    ValidationErrorCode.MonthsTooLow,
-                    ValidationMessage.Single(
-                        Res.string.min_months_supporting_text,
-                        minMonths.toAge().coerceAtLeast(1)
-                    )
+                    code = ValidationErrorCode.MonthsTooLow,
+                    minMonths = minMonths
                 ))
             }
         }
 
-
         if (isAgeInputIncorrect) {
             return listOf(ValidationError(
-                ValidationErrorCode.InvalidAgeFormat,
-                ValidationMessage.Single(
-                    ageUnit.supportingText,
-                    if (ageUnit == AgeUnit.YEARS && !minMonths.isYears()) 1 else minMonths.toAge().coerceAtLeast(1)
-                )
+                code = ValidationErrorCode.InvalidAgeFormat,
+                minMonths = minMonths,
+                ageUnit = ageUnit
             ))
         }
 

@@ -18,30 +18,32 @@ import medcalculator.shared.generated.resources.from_kg_format
 import medcalculator.shared.generated.resources.mg_format
 import medcalculator.shared.generated.resources.mg_per_kg_format
 import medcalculator.shared.generated.resources.months_format
+import medcalculator.shared.generated.resources.min_months_supporting_text
+import medcalculator.shared.generated.resources.min_weight_supporting_text
+import medcalculator.shared.generated.resources.min_years_supporting_text
 import medcalculator.shared.generated.resources.months_suffix
 import medcalculator.shared.generated.resources.weight_range_format
+import medcalculator.shared.generated.resources.weight_supporting_text
 import medcalculator.shared.generated.resources.years_format
 import medcalculator.shared.generated.resources.years_suffix
+import org.dishch.medcalculator.core.model.ADULT_AGE_MONTHS
+import org.dishch.medcalculator.core.model.ONE_YEAR_MONTHS
+import org.dishch.medcalculator.core.model.isYears
+import org.dishch.medcalculator.core.model.toAge
 import org.dishch.medcalculator.domain.model.AgeUnit
 import org.dishch.medcalculator.domain.model.DosageRegimen
 import org.dishch.medcalculator.domain.model.DosageUnit
 import org.dishch.medcalculator.domain.model.isFromKgValid
 import org.dishch.medcalculator.domain.model.isWeightRangeValid
 import org.dishch.medcalculator.domain.usecase.ValidationError
-import org.dishch.medcalculator.domain.usecase.ValidationMessage
+import org.dishch.medcalculator.domain.usecase.ValidationErrorCode
 import org.dishch.medcalculator.formatAsDecimal
 import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-const val ONE_YEAR_MONTHS = 12
-const val ADULT_AGE_MONTHS = 18 * ONE_YEAR_MONTHS
-
 // Age formatting helpers
-
-fun Int.isYears(): Boolean = this >= ONE_YEAR_MONTHS
-fun Int.toAge(): Int = if (isYears()) this / ONE_YEAR_MONTHS else this
 
 @Composable
 fun Int.toFormattedAgeLimit(): String {
@@ -143,11 +145,32 @@ val AgeUnit.supportingText: StringResource
 // ValidationError formatting
 
 @Composable
-fun ValidationMessage.asString(): String =
-    when (this) {
-        is ValidationMessage.Single -> stringResource(resource, arg)
-        is ValidationMessage.Plural -> pluralStringResource(resource, quantity, arg)
-}
+fun ValidationError.toMessage(): String = when (code) {
+    ValidationErrorCode.InvalidWeightFormat -> stringResource(
+        Res.string.weight_supporting_text,
+        (minWeight ?: 1.0).formatAsDecimal()
+    )
 
-@Composable
-fun ValidationError.toMessage(): String = validationMessage.asString()
+    ValidationErrorCode.WeightTooLow -> stringResource(
+        Res.string.min_weight_supporting_text,
+        (minWeight ?: 0.0).formatAsDecimal()
+    )
+
+    ValidationErrorCode.InvalidAgeFormat -> {
+        val unit = ageUnit ?: AgeUnit.YEARS
+        stringResource(
+            unit.supportingText,
+            if (unit == AgeUnit.YEARS && !minMonths.isYears()) 1 else minMonths.toAge().coerceAtLeast(1)
+        )
+    }
+
+    ValidationErrorCode.MonthsTooLow -> stringResource(
+        Res.string.min_months_supporting_text,
+        minMonths.toAge().coerceAtLeast(1)
+    )
+
+    ValidationErrorCode.YearsTooLow -> {
+        val years = minMonths.toAge().coerceAtLeast(1)
+        pluralStringResource(Res.plurals.min_years_supporting_text, years, years)
+    }
+}

@@ -28,11 +28,6 @@ import org.dishch.medcalculator.domain.model.CalculationResults
 import org.dishch.medcalculator.domain.model.Medication
 import org.dishch.medcalculator.domain.model.Route
 import org.dishch.medcalculator.domain.model.RouteCalculationResults
-import org.dishch.medcalculator.domain.model.formattedDosage
-import org.dishch.medcalculator.domain.model.formattedDoseRange
-import org.dishch.medcalculator.domain.model.formattedMaxSingleDose
-import org.dishch.medcalculator.domain.model.formattedMaxSingleVolume
-import org.dishch.medcalculator.domain.model.formattedVolumeRange
 import org.dishch.medcalculator.formatAsDecimal
 import org.dishch.medcalculator.ui.components.ResultRow
 import org.dishch.medcalculator.ui.components.cards.CalculationWarningCard
@@ -40,6 +35,11 @@ import org.dishch.medcalculator.ui.components.cards.MaxDoseCard
 import org.dishch.medcalculator.ui.components.cards.MedicationFullInfo
 import org.dishch.medcalculator.ui.components.cards.ResultCard
 import org.dishch.medcalculator.ui.components.cards.RouteSelectionCard
+import org.dishch.medcalculator.ui.helpers.formattedDosage
+import org.dishch.medcalculator.ui.helpers.formattedDoseRange
+import org.dishch.medcalculator.ui.helpers.formattedMaxSingleDose
+import org.dishch.medcalculator.ui.helpers.formattedMaxSingleVolume
+import org.dishch.medcalculator.ui.helpers.formattedVolumeRange
 import org.dishch.medcalculator.ui.helpers.suffix
 import org.dishch.medcalculator.ui.theme.AppColors
 import org.dishch.medcalculator.ui.theme.AppDimens

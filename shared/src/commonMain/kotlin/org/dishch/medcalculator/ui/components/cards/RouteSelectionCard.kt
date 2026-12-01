@@ -17,6 +17,7 @@ import medcalculator.shared.generated.resources.ic_syringe
 import org.dishch.medcalculator.domain.model.Route
 import org.dishch.medcalculator.ui.components.AppSegmentedButton
 import org.dishch.medcalculator.ui.components.AppSegmentedButtonRow
+import org.dishch.medcalculator.ui.helpers.labelRes
 import org.dishch.medcalculator.ui.theme.AppColors
 import org.dishch.medcalculator.ui.theme.AppDimens
 import org.dishch.medcalculator.ui.theme.MedCalculatorAppTheme
@@ -79,7 +80,7 @@ fun RouteSelectionCard(
                     AppSegmentedButton(
                         selected = selectedRoute == route,
                         onClick = { onRouteSelected(route) },
-                        label = stringResource(route.stringRes),
+                        label = stringResource(route.labelRes),
                         modifier = Modifier.width(52.dp)
                     )
                 }

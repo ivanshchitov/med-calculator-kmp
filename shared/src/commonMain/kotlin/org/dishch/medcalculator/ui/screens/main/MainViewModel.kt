@@ -22,7 +22,7 @@ import org.dishch.medcalculator.domain.repository.PreferencesRepository
 import org.dishch.medcalculator.domain.usecase.GetMedicationByIdUseCase
 import org.dishch.medcalculator.domain.usecase.ValidationError
 import org.dishch.medcalculator.domain.usecase.ValidationErrorCode
-import org.dishch.medcalculator.ui.helpers.isYears
+import org.dishch.medcalculator.core.model.isYears
 
 data class MainUiState(
     val weight: String = "12.5",

@@ -1,17 +1,8 @@
 package org.dishch.medcalculator.domain.model
 
 import kotlinx.serialization.Serializable
-import medcalculator.shared.generated.resources.Res
-import medcalculator.shared.generated.resources.route_im
-import medcalculator.shared.generated.resources.route_iv
-import medcalculator.shared.generated.resources.route_sc
-import org.jetbrains.compose.resources.StringResource
 
-enum class Route(val stringRes: StringResource) {
-    IV(Res.string.route_iv),
-    IM(Res.string.route_im),
-    SC(Res.string.route_sc);
-}
+enum class Route { IV, IM, SC }
 enum class DosageUnit { MG, MG_PER_KG }
 
 @Serializable

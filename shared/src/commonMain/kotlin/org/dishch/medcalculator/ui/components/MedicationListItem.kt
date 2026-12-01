@@ -20,7 +20,7 @@ import medcalculator.shared.generated.resources.Res
 import medcalculator.shared.generated.resources.medication_info_description
 import medcalculator.shared.generated.resources.mg_per_ml_format
 import org.dishch.medcalculator.domain.model.Medication
-import org.dishch.medcalculator.domain.model.formattedDosage
+import org.dishch.medcalculator.ui.helpers.formattedDosage
 import org.dishch.medcalculator.ui.theme.AppColors
 import org.dishch.medcalculator.ui.theme.AppColors.AvatarColors
 import org.dishch.medcalculator.ui.theme.AppDimens
