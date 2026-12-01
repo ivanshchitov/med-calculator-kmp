@@ -4,10 +4,11 @@
 
 ## Условия проверки
 
-- Устройство: Android-эмулятор `emulator-5554`.
+- Android: Honor DNY_NX9.
+- Web: Chrome `158`.
 - Пакет: `org.dishch.medcalculator`.
-- Сборка: `androidApp-debug.apk`, версия `1.0.1 (3)`.
-- Язык системы: английский.
+- Сборка: `androidApp-release.apk`, версия `1.0.1 (3)`.
+- Язык системы Honor: русский. Подписи проверены в русской локализации.
 - Данные приложения очищены перед проверкой.
 - MCP mobile: `mobile.ui`, `mobile.input`, `mobile.screen`, `mobile.app`, `mobile.system`.
 
@@ -307,7 +308,7 @@
 
 Дата проверки: 1 декабря 2026.
 
-- `UC-01`–`UC-10` проверены на Android-эмуляторе. Все `PASS`.
+- `UC-01`–`UC-10` проверены на Honor DNY_NX9. Все `PASS`.
 - `UC-11` проверен в Chrome. Все сценарии `PASS`.
-- `UC-12` проверен обновлением `versionCode` с `3` на `4`. `PASS`.
+- `UC-12` проверен на Honor обновлением `versionCode` с `3` на `4`. Данные и расчёт сохранены, ошибок базы нет. `PASS`.
 
