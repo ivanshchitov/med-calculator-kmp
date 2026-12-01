@@ -2,7 +2,6 @@ package org.dishch.medcalculator.feature.calculation.domain.usecase
 
 import org.dishch.medcalculator.core.model.ONE_YEAR_MONTHS
 import org.dishch.medcalculator.core.model.isYears
-import org.dishch.medcalculator.core.model.toAge
 import org.dishch.medcalculator.core.model.AgeUnit
 import kotlin.text.isBlank
 
@@ -47,32 +46,43 @@ class ValidateInputUseCase {
     }
 
     private fun validateWeight(weightString: String, minWeight: Double?): List<ValidationError> {
-        val weight = weightString.toDoubleOrNull() ?: 0.0
-        val isWeightLessThanMin = minWeight != null && weight < minWeight
-        val isWeightInputIncorrect = weightString.isBlank() || weight == 0.0 || weight > 150.0
-        if (isWeightLessThanMin) {
+        val weight = weightString.toDoubleOrNull()
+        val invalidFormat = ValidationError(
+            code = ValidationErrorCode.InvalidWeightFormat,
+            minWeight = minWeight ?: 1.0
+        )
+
+        if (weightString.isBlank() || weight == null || weight > 150.0) {
+            return listOf(invalidFormat)
+        }
+        if (weight <= 0.0 && (minWeight == null || minWeight <= 0.0)) {
+            return listOf(invalidFormat)
+        }
+        if (minWeight != null && weight < minWeight) {
             return listOf(ValidationError(
                 code = ValidationErrorCode.WeightTooLow,
                 minWeight = minWeight
-            ))
-        }
-        if (isWeightInputIncorrect) {
-            return listOf(ValidationError(
-                code = ValidationErrorCode.InvalidWeightFormat,
-                minWeight = minWeight ?: 1.0
             ))
         }
         return emptyList()
     }
 
     private fun validateAge(ageString: String, ageUnit: AgeUnit, minMonths: Int): List<ValidationError> {
-        val age = ageString.toIntOrNull() ?: 0
-        val ageInMonths = if (ageUnit == AgeUnit.YEARS) age * ONE_YEAR_MONTHS else age
+        val age = ageString.toIntOrNull()
         val maxAge = if (ageUnit == AgeUnit.YEARS) 17 else 11
-        val isAgeLessThanMin = (ageString.isBlank() && minMonths > 0) || ageInMonths < minMonths
-        val isAgeInputIncorrect = (ageString.isBlank() && minMonths == 0) || age == 0 || age > maxAge
+        val invalidFormat = ValidationError(
+            code = ValidationErrorCode.InvalidAgeFormat,
+            minMonths = minMonths,
+            ageUnit = ageUnit
+        )
 
-        if (isAgeLessThanMin) {
+        if (ageString.isBlank() || age == null || age < 0 || age > maxAge) {
+            return listOf(invalidFormat)
+        }
+
+        val ageInMonths = if (ageUnit == AgeUnit.YEARS) age * ONE_YEAR_MONTHS else age
+
+        if (ageInMonths < minMonths) {
             return if (minMonths.isYears()) {
                 listOf(ValidationError(
                     code = ValidationErrorCode.YearsTooLow,
@@ -86,12 +96,9 @@ class ValidateInputUseCase {
             }
         }
 
-        if (isAgeInputIncorrect) {
-            return listOf(ValidationError(
-                code = ValidationErrorCode.InvalidAgeFormat,
-                minMonths = minMonths,
-                ageUnit = ageUnit
-            ))
+        val isZeroAllowed = ageUnit == AgeUnit.MONTHS && minMonths == 0
+        if (age == 0 && !isZeroAllowed) {
+            return listOf(invalidFormat)
         }
 
         return emptyList()

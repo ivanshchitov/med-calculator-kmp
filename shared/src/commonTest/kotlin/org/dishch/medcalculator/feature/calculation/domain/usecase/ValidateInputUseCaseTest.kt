@@ -35,7 +35,7 @@ class ValidateInputUseCaseTest {
     fun rejectsBlankWeight() {
         val result = validate(weight = "")
 
-        assertEquals(listOf(ValidationErrorCode.WeightTooLow), result.errors.map { it.code })
+        assertEquals(listOf(ValidationErrorCode.InvalidWeightFormat), result.errors.map { it.code })
     }
 
     @Test
@@ -70,7 +70,7 @@ class ValidateInputUseCaseTest {
     fun rejectsBlankAgeWhenMinimumIsPositive() {
         val result = validate(age = "", minMonths = 6)
 
-        assertEquals(listOf(ValidationErrorCode.MonthsTooLow), result.errors.map { it.code })
+        assertEquals(listOf(ValidationErrorCode.InvalidAgeFormat), result.errors.map { it.code })
     }
 
     @Test
@@ -85,6 +85,20 @@ class ValidateInputUseCaseTest {
         val result = validate(age = "0")
 
         assertEquals(listOf(ValidationErrorCode.InvalidAgeFormat), result.errors.map { it.code })
+    }
+
+    @Test
+    fun acceptsZeroMonthsWhenMinimumIsZero() {
+        val result = validate(age = "0", ageUnit = AgeUnit.MONTHS, minMonths = 0)
+
+        assertTrue(result.isValid)
+    }
+
+    @Test
+    fun rejectsZeroMonthsWhenMinimumIsPositive() {
+        val result = validate(age = "0", ageUnit = AgeUnit.MONTHS, minMonths = 6)
+
+        assertEquals(listOf(ValidationErrorCode.MonthsTooLow), result.errors.map { it.code })
     }
 
     @Test
