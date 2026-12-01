@@ -72,7 +72,7 @@ iOS собирай в Xcode из `iosApp/iosApp.xcodeproj`. Общий код п
 androidApp/   Android-приложение: MainActivity, MyTracker, RuStore updates
 iosApp/       iOS-приложение: SwiftUI-обёртка над Compose
 shared/       общий код и UI
-  commonMain/     модели, use cases, ViewModel, Compose UI, ресурсы, DataStore, Koin
+  commonMain/     app, core, фичи, use cases, ViewModel, Compose UI, ресурсы, Koin
   nonWebMain/     Room: база, DAO, Entity, мапперы, импорт JSON (Android + iOS)
   androidMain/    Android actual: Room builder, DataStore, Locale, Koin, тема
   iosMain/        iOS actual: Room builder, DataStore, Locale, Koin, тема, MainViewController
@@ -80,21 +80,41 @@ shared/       общий код и UI
   commonTest/     общие тесты
 ```
 
+Структура `commonMain`:
+
+```text
+app/                 App, AppNavigation
+core/
+  model/             Age, AgeUnit
+  format/            formatAsDecimal
+  domain/            LocaleRepository, PreferencesRepository
+  data/              Locale, DataStore, PreferenceManager
+  ui/                theme, components, format
+  di/                coreModule
+feature/
+  calculation/       domain, presentation, di
+  medications/       domain, data, presentation, di
+  about/             presentation
+```
+
 Правило: общий код клади в `commonMain`. Room и всё, что зависит от Room, — в `nonWebMain`.
 Платформенный код — только в `androidMain`, `iosMain`, `wasmJsMain`.
 Web не использует Room. Не добавляй Room-код в `commonMain`.
+`core` не зависит от фич. `calculation` может зависеть от `medications.domain`.
+`medications` не зависит от `calculation`.
 
 ## Архитектура
 
-Слои и направление зависимостей:
+Слои внутри фичи и направление зависимостей:
 
 ```
-ui ──▶ domain ◀── data
+presentation ──▶ domain ◀── data
 ```
 
-- `ui` вызывает use cases и ViewModel. UI не обращается к Room и DAO.
+- `presentation` вызывает use cases и ViewModel. UI не обращается к Room и DAO.
 - `domain` не зависит от Compose, Room, Android и iOS API.
 - `data` реализует интерфейсы репозиториев из `domain`.
+- `core` не зависит от фич. Зависимости между фичами идут только в сторону `medications.domain`.
 
 Поток данных:
 
@@ -106,9 +126,11 @@ Compose Screen ▶ ViewModel ▶ UseCase ▶ Repository ▶ Room / medications.j
 
 ### Домен
 
-- Модели: `domain/model` (`Medication`, `DosageRegimen`, `CalculationResults`, `AgeUnit`).
-- Интерфейсы репозиториев: `domain/repository`.
-- Бизнес-логика: `domain/usecase`.
+- `feature/medications/domain/model`: `Medication`, `DosageRegimen`, `Route`, `DosageUnit`.
+- `feature/calculation/domain/model`: `CalculationResults`, `RouteCalculationResults`.
+- `core/model`: `AgeUnit`, функции возраста.
+- Интерфейсы репозиториев: `feature/medications/domain/repository`, `core/domain`.
+- Бизнес-логика: `feature/calculation/domain/usecase`, `feature/medications/domain/usecase`.
 
 Основные use cases:
 
@@ -127,9 +149,11 @@ Use case — класс с `operator fun invoke`. Регистрируй его 
 
 - Android и iOS: JSON импортируется в Room при старте, если `VERSION_CODE` больше сохранённого.
 - Web: `WebMedicationRepository` читает JSON напрямую и кеширует его в памяти.
-- Room-схема: `shared/schemas/org.dishch.medcalculator.data.local.AppDatabase/1.json`.
+- Room-схема: `shared/schemas/org.dishch.medcalculator.feature.medications.data.local.AppDatabase/1.json`.
 - Импорт: `DatabaseInitializer.initializeDatabase`, конвертер `DataImportConverter`.
+- Версию данных передаёт `MedicationsDataModule`. Сам data-слой не читает `AppConfig`.
 - Маппинг Entity → Domain: функции `toDomain` в файлах Entity.
+- `Route` и `DosageUnit` живут только в domain. В data их нет.
 - Язык названия препарата выбирает `LocaleRepository`: `ru` — русское имя, иначе латинское.
 
 При изменении схемы Room:
@@ -149,18 +173,22 @@ Koin инициализируется один раз:
 
 Модули:
 
-- `repositoryModule`, `useCaseModule`, `viewModelModule`, `preferenceModule` — в `commonMain`.
+- `coreModule` — `core/di`.
+- `medicationsModule` — `feature/medications/di`.
+- `calculationModule` — `feature/calculation/di`.
+- `medicationRepositoryModule` — `nonWebMain`, Room.
+- `medicationsWebModule` — `wasmJsMain`, JSON-репозиторий.
 - `platformModule()` и `initializePlatformData()` — `expect/actual` по платформам.
-- Room-репозиторий подключается только в `nonWebMain` через `medicationRepositoryModule`.
 
-Новый репозиторий: интерфейс в `domain`, реализация в `data`, регистрация в Koin.
+Новый репозиторий: интерфейс в `domain`, реализация в `data`, регистрация в модуле своей фичи.
 ViewModel регистрируй через `viewModelOf`.
 
 ## UI
 
 - Только Compose Multiplatform. Отдельного UI для Android и iOS нет.
-- Экраны: `ui/screens/<feature>`. Компоненты: `ui/components`.
-- Тема: `ui/theme`. Цвета — `AppColors`, отступы и радиусы — `AppDimens`.
+- Экраны: `feature/<name>/presentation`. Компоненты фичи: `feature/<name>/presentation/components`.
+- Общие компоненты: `core/ui/components`. Тема: `core/ui/theme`.
+- Цвета — `AppColors`, отступы и радиусы — `AppDimens`.
 - Строки — только через `composeResources`. Не хардкодь текст в Compose.
 - Английские строки: `composeResources/values/strings.xml`.
 - Русские строки: `composeResources/values-ru/strings.xml`.
@@ -170,16 +198,18 @@ ViewModel регистрируй через `viewModelOf`.
 Состояние:
 
 - ViewModel хранит `MutableStateFlow` приватно.
-- Наружу отдавай `StateFlow` через `asStateFlow()`.
+- Наружу отдавай один `StateFlow<UiState>`. Исключение — вычисляемый флаг.
 - Состояние экрана — неизменяемый `data class`.
+- Не храни в ViewModel типы Compose UI, например `Color`.
 - Подписка в Compose — `collectAsStateWithLifecycle()`.
 - UI-события передавай лямбдами, навигацию выполняй в UI-слое.
 
 Навигация:
 
-- Маршруты — `@Serializable` объекты и data-классы в `AppNavigation.kt`.
+- Маршруты — `@Serializable` объекты и data-классы в `app/AppNavigation.kt`.
 - Маршруты централизованы в одном файле.
 - Результат расчёта передаётся через сериализованную строку в маршруте.
+- Выбранный маршрут дозирования хранит `CalculationResultsViewModel`.
 
 ## Локализация
 
@@ -192,7 +222,9 @@ ViewModel регистрируй через `viewModelOf`.
 
 - Фреймворк: `kotlin.test`.
 - Тесты лежат в `commonTest`, `androidHostTest`, `iosTest`.
-- Сейчас тесты каркасные. Новую бизнес-логику покрывай тестами use cases.
+- Тесты расчёта и валидации: `commonTest/.../feature/calculation/domain/usecase`.
+- Запускай `./gradlew :shared:testAndroidHostTest`. iOS-симулятор не запускай без запроса.
+- Новую бизнес-логику покрывай тестами use cases.
 - Предпочитай fake-реализации репозиториев вместо моков.
 - Для Flow используй `app.cash.turbine` только если добавишь зависимость в `libs.versions.toml`.
 
@@ -210,18 +242,21 @@ ViewModel регистрируй через `viewModelOf`.
 
 ## Правила кода
 
-1. Держи слои раздельными: UI → Domain → Data.
+1. Держи слои внутри фичи раздельными: Presentation → Domain → Data.
 2. Не добавляй Android или iOS API в `commonMain`.
 3. Не добавляй Compose или Room в `domain`.
 4. Не раскрывай Entity и DAO за пределы `data`.
-5. Используй `suspend` для записи и `Flow` для чтения.
-6. Не используй `GlobalScope`.
-7. Проверяй отмену корутин.
-8. Делай модели неизменяемыми.
-9. Выноси переиспользуемые элементы в `ui/components`.
-10. Добавляй строки в оба языковых файла.
-11. Пиши тесты на новую бизнес-логику.
-12. Не меняй `medications.json` без проверки источников: ГРЛС, GEOTAR, реестр ЕАЭС.
+5. Не добавляй импорты из `feature` в `core`.
+6. `medications` не должен зависеть от `calculation`.
+7. Используй `suspend` для записи и `Flow` для чтения.
+8. Не используй `GlobalScope`.
+9. Проверяй отмену корутин.
+10. Делай модели неизменяемыми.
+11. Выноси общие элементы в `core/ui/components`.
+12. Добавляй строки в оба языковых файла.
+13. Пиши тесты на новую бизнес-логику.
+14. Не меняй `medications.json` без проверки источников: ГРЛС, GEOTAR, реестр ЕАЭС.
+15. Проверяй UI по `docs/use-cases.md`. Внешний вид не меняй без отдельной задачи.
 
 ## Навигация по коду
 

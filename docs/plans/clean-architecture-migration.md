@@ -46,8 +46,8 @@
 - [x] iOS-симулятор не запускается по требованию пользователя.
 
 **Файлы:**
-- Создать: `shared/src/commonTest/kotlin/org/dishch/medcalculator/domain/usecase/CalculationUseCaseTest.kt`
-- Создать: `shared/src/commonTest/kotlin/org/dishch/medcalculator/domain/usecase/ValidateInputUseCaseTest.kt`
+- Создать: `shared/src/commonTest/kotlin/org/dishch/medcalculator/feature/calculation/domain/usecase/CalculationUseCaseTest.kt`
+- Создать: `shared/src/commonTest/kotlin/org/dishch/medcalculator/feature/calculation/domain/usecase/ValidateInputUseCaseTest.kt`
 
 **Проверить:**
 - Расчёт по весу и по возрасту.
@@ -71,17 +71,17 @@
 - [x] `Medication` без форматирования.
 - [x] `ValidationError` содержит код и числа.
 - [x] Чистые функции возраста в `core/model/Age.kt`.
-- [x] Форматирование в `ui/helpers`.
+- [x] Форматирование в `presentation/format`.
 
 **Файлы:**
 - Изменить: `domain/model/DosageRegimen.kt`
 - Изменить: `domain/model/CalculationResults.kt`
 - Изменить: `domain/model/Medication.kt`
-- Изменить: `domain/usecase/ValidateInputUseCase.kt`
+- Изменить: `feature/calculation/domain/usecase/ValidateInputUseCase.kt`
 - Создать: `core/model/Age.kt`
-- Создать: `ui/helpers/ValidationMessageMapper.kt`
-- Создать: `ui/helpers/RouteLabel.kt`
-- Создать: `ui/helpers/ResultFormatting.kt`
+- Создать: `feature/calculation/presentation/format/ValidationMessage.kt`
+- Создать: `feature/medications/presentation/format/RouteLabel.kt`
+- Создать: `feature/calculation/presentation/format/ResultFormatting.kt`
 
 **Действия:**
 - Убрать `StringResource` из `Route`.
@@ -89,7 +89,7 @@
 - Убрать форматирование из `Medication`.
 - Заменить `ValidationMessage` на код ошибки и числа.
 - Перенести чистые функции возраста в `core/model/Age.kt`.
-- Перенести форматирование в `ui/helpers`.
+- Перенести форматирование в `presentation/format`.
 
 **Проверка:** тексты ошибок и подписи маршрутов совпадают с базовой сборкой.
 
@@ -173,9 +173,9 @@ feature/about/
 
 **Файлы:**
 - Изменить: `feature/medications/data/local/DosageRegimenEntity.kt`
-- Изменить: `feature/medications/data/local/RouteUnitMappers.kt`
+- Изменить: `feature/medications/data/local/TypeConverters.kt`
 - Изменить: `feature/medications/data/repository/MedicationRepositoryImpl.kt`
-- Изменить: `feature/medications/data/WebMedicationRepository.kt`
+- Изменить: `feature/medications/data/repository/WebMedicationRepository.kt`
 - Изменить: `feature/medications/data/local/DatabaseInitializer.kt`
 
 **Действия:**
@@ -188,6 +188,10 @@ feature/about/
 **Проверка:** импорт данных на чистой установке, `UC-01`–`UC-10`.
 
 ## Шаг 7. Документация
+
+- [x] `AGENTS.md` описывает `app`, `core`, фичи и новые пути.
+- [x] Правила зависимостей обновлены.
+- [x] Ссылка на `docs/use-cases.md` добавлена.
 
 **Файлы:**
 - Изменить: `AGENTS.md`
