@@ -15,12 +15,12 @@ import androidx.compose.material.icons.outlined.Vaccines
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import medcalculator.shared.generated.resources.Res
 import medcalculator.shared.generated.resources.*
 import org.dishch.medcalculator.core.model.AgeUnit
@@ -46,14 +46,20 @@ import org.dishch.medcalculator.core.ui.theme.AppDimens
 import org.dishch.medcalculator.core.ui.theme.MedCalculatorAppTheme
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.annotation.KoinExperimentalAPI
 
 @OptIn(ExperimentalMaterial3Api::class, KoinExperimentalAPI::class)
 @Composable
 fun CalculationResultsScreen(
     result: CalculationResults,
-    onBack: () -> Unit = {}
+    onBack: () -> Unit = {},
+    viewModel: CalculationResultsViewModel = koinViewModel()
 ) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(result.resultsByRoute.keys) {
+        viewModel.initialize(result.resultsByRoute.keys.toList())
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -136,20 +142,14 @@ fun CalculationResultsScreen(
             SectionTitle(stringResource(Res.string.calculation_results))
 
             val resultsByRoute = result.resultsByRoute
-            var selectedRoute by rememberSaveable { mutableStateOf(resultsByRoute.keys.firstOrNull()) }
-            val selectedRouteResults by remember(resultsByRoute, selectedRoute) {
-                derivedStateOf {
-                    selectedRoute?.let { route -> resultsByRoute[route] }
-                }
-            }
+            val selectedRoute = uiState.selectedRoute
+            val selectedRouteResults = selectedRoute?.let { route -> resultsByRoute[route] }
             val contraindicated = selectedRouteResults?.contraindicated == true
 
             RouteSelectionCard(
                 routes = resultsByRoute.keys.map { it },
                 selectedRoute = selectedRoute ?: Route.IV,
-                onRouteSelected = { route ->
-                    selectedRoute = resultsByRoute.keys.find { it == route } ?: Route.IV
-                }
+                onRouteSelected = viewModel::selectRoute
             )
 
             ResultCard {

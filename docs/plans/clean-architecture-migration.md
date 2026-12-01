@@ -121,6 +121,12 @@ feature/about/
 
 ## Шаг 4. Состояние ViewModel
 
+- [x] `ChooseMedicationUiState`.
+- [x] `Color` убран из ViewModel.
+- [x] `MainViewModel` без повторного чтения своего состояния.
+- [x] `CalculationResultsViewModel`.
+- [x] Сценарии `UC-02`, `UC-04`, `UC-06`, `UC-07`, `UC-10` проверены.
+
 **Файлы:**
 - Изменить: `feature/medications/presentation/ChooseMedicationViewModel.kt`
 - Изменить: `feature/calculation/presentation/main/MainViewModel.kt`

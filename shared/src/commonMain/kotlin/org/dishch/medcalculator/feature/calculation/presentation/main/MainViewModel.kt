@@ -7,9 +7,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.dishch.medcalculator.core.model.AgeUnit
 import org.dishch.medcalculator.feature.calculation.domain.usecase.CalculateAndSaveUseCase
@@ -34,7 +34,8 @@ data class MainUiState(
     val minWeight: Double? = 1.0,
     val disableMonths: Boolean = minMonths.isYears(),
     val ageValidationError: ValidationError? = null,
-    val weightValidationError: ValidationError? = null
+    val weightValidationError: ValidationError? = null,
+    val isCalculationEnabled: Boolean = true
 )
 
 class MainViewModel(
@@ -48,84 +49,77 @@ class MainViewModel(
     private val _uiState = MutableStateFlow(MainUiState())
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
-    val isCalculationEnabled: StateFlow<Boolean> = _uiState.map { state ->
-        val validationState = validateInputUseCase(
-            weightString = state.weight,
-            ageString = state.age,
-            ageUnit = state.ageUnit,
-            minMonths = state.minMonths,
-            minWeight = state.minWeight
-        )
-        validationState.isValid && state.selectedMedication != null
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+    val isCalculationEnabled: StateFlow<Boolean> = _uiState
+        .map { it.isCalculationEnabled }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
     init {
         viewModelScope.launch {
             preferencesRepository.weight.collectLatest { weight ->
-                _uiState.update { it.copy(weight = weight.toString()) }
+                setState { it.copy(weight = weight.toString()) }
             }
         }
         viewModelScope.launch {
             preferencesRepository.age.collectLatest { age ->
-                _uiState.update { it.copy(age = age.toString()) }
+                setState { it.copy(age = age.toString()) }
             }
         }
         viewModelScope.launch {
             preferencesRepository.ageUnit.collectLatest { ageUnit ->
-                _uiState.update { it.copy(ageUnit = ageUnit) }
+                setState { it.copy(ageUnit = ageUnit) }
             }
         }
         viewModelScope.launch {
             preferencesRepository.medicationId.collectLatest { id ->
                 getMedicationByIdUseCase(id).collect { medication ->
-                    _uiState.update { it.copy(selectedMedication = medication) }
+                    setState { it.copy(selectedMedication = medication) }
                 }
             }
         }
 
         viewModelScope.launch {
-            _uiState.collectLatest { state ->
-                state.selectedMedication?.let { medication ->
-                    getDosageRegimensUseCase(medication.id).collect { regimens ->
-                        _uiState.update {
+            _uiState
+                .map { it.selectedMedication?.id }
+                .distinctUntilChanged()
+                .collectLatest { medicationId ->
+                    if (medicationId == null) return@collectLatest
+                    getDosageRegimensUseCase(medicationId).collect { regimens ->
+                        val medication = _uiState.value.selectedMedication ?: return@collect
+                        setState {
                             it.copy(
                                 dosageRegimens = regimens,
-                                minMonths = state.selectedMedication.ageLimit,
-                                minWeight = regimens.mapNotNull { it.fromKg }.minOrNull(),
-                                disableMonths = state.selectedMedication.ageLimit.isYears()
+                                minMonths = medication.ageLimit,
+                                minWeight = regimens.mapNotNull { regimen -> regimen.fromKg }.minOrNull(),
+                                disableMonths = medication.ageLimit.isYears()
                             )
                         }
                     }
                 }
-            }
         }
+    }
 
-        // Validate input on state changes
-        viewModelScope.launch {
-            _uiState.collect { state ->
-                val validationState = validateInputUseCase(
-                    weightString = state.weight,
-                    ageString = state.age,
-                    ageUnit = state.ageUnit,
-                    minMonths = state.minMonths,
-                    minWeight = state.minWeight
-                )
-                _uiState.update {
-                    it.copy(
-                        ageUnit = if (state.disableMonths) AgeUnit.YEARS else state.ageUnit,
-                        ageValidationError = validationState.errors.firstOrNull {
-                            it.code is ValidationErrorCode.InvalidAgeFormat ||
-                            it.code is ValidationErrorCode.MonthsTooLow ||
-                            it.code is ValidationErrorCode.YearsTooLow
-                        },
-                        weightValidationError = validationState.errors.firstOrNull {
-                            it.code is ValidationErrorCode.InvalidWeightFormat ||
-                            it.code is ValidationErrorCode.WeightTooLow
-                        }
-                    )
-                }
-            }
-        }
+    private fun setState(transform: (MainUiState) -> MainUiState) {
+        val next = transform(_uiState.value)
+        val validationState = validateInputUseCase(
+            weightString = next.weight,
+            ageString = next.age,
+            ageUnit = next.ageUnit,
+            minMonths = next.minMonths,
+            minWeight = next.minWeight
+        )
+        _uiState.value = next.copy(
+            ageUnit = if (next.disableMonths) AgeUnit.YEARS else next.ageUnit,
+            ageValidationError = validationState.errors.firstOrNull {
+                it.code is ValidationErrorCode.InvalidAgeFormat ||
+                it.code is ValidationErrorCode.MonthsTooLow ||
+                it.code is ValidationErrorCode.YearsTooLow
+            },
+            weightValidationError = validationState.errors.firstOrNull {
+                it.code is ValidationErrorCode.InvalidWeightFormat ||
+                it.code is ValidationErrorCode.WeightTooLow
+            },
+            isCalculationEnabled = validationState.isValid && next.selectedMedication != null
+        )
     }
 
     suspend fun calculate(): CalculationResults? {
@@ -143,18 +137,18 @@ class MainViewModel(
     }
 
     fun onWeightChanged(newWeight: String) {
-        _uiState.update { it.copy(weight = newWeight) }
+        setState { it.copy(weight = newWeight) }
     }
 
     fun onAgeChanged(newAge: String) {
-        _uiState.update { it.copy(age = newAge) }
+        setState { it.copy(age = newAge) }
     }
 
     fun onAgeUnitChanged(newUnit: AgeUnit) {
-        _uiState.update { it.copy(ageUnit = newUnit) }
+        setState { it.copy(ageUnit = newUnit) }
     }
 
     fun onMedicationChanged(medication: Medication) {
-        _uiState.update { it.copy(selectedMedication = medication) }
+        setState { it.copy(selectedMedication = medication) }
     }
 }

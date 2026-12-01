@@ -21,8 +21,8 @@ import medcalculator.shared.generated.resources.medication_info_description
 import medcalculator.shared.generated.resources.mg_per_ml_format
 import org.dishch.medcalculator.feature.medications.domain.model.Medication
 import org.dishch.medcalculator.feature.medications.presentation.format.formattedDosage
+import org.dishch.medcalculator.feature.medications.presentation.format.medicationAvatarColor
 import org.dishch.medcalculator.core.ui.theme.AppColors
-import org.dishch.medcalculator.core.ui.theme.AppColors.AvatarColors
 import org.dishch.medcalculator.core.ui.theme.AppDimens
 import org.jetbrains.compose.resources.stringResource
 
@@ -30,11 +30,11 @@ import org.jetbrains.compose.resources.stringResource
 fun MedicationListItem(
     medication: Medication,
     onClick: () -> Unit,
-    onInfoClick: (Color) -> Unit,
+    onInfoClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val avatarColor = remember(medication.name) {
-        AvatarColors[(medication.name.hashCode() and Int.MAX_VALUE) % AvatarColors.size]
+        medicationAvatarColor(medication.name)
     }
 
     Row(
@@ -80,9 +80,7 @@ fun MedicationListItem(
         )
 
         IconButton(
-            onClick = {
-                onInfoClick(avatarColor)
-            },
+            onClick = onInfoClick,
             modifier = Modifier.size(AppDimens.ButtonHeight)
         ) {
             Icon(
