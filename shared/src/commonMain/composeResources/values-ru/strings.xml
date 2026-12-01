@@ -63,6 +63,8 @@
     <string name="authors_title">Авторы</string>
     <string name="author_developer_role">Разработка и поддержка</string>
     <string name="author_med_consultant_role">Медицинский консультант</string>
+    <string name="author_daria_name">Дарья Щитова</string>
+    <string name="author_ivan_name">Иван Щитов</string>
     <string name="data_sources_title">Источники данных</string>
     <string name="source_grls">Государственный реестр лекарственных средств</string>
     <string name="source_geotar">Лекарственный справочник ГЭОТАР</string>
