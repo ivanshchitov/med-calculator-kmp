@@ -23,6 +23,7 @@ import org.dishch.medcalculator.core.domain.preferences.PreferencesRepository
 import org.dishch.medcalculator.feature.medications.domain.usecase.GetMedicationByIdUseCase
 import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidationError
 import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidationErrorCode
+import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidationState
 import org.dishch.medcalculator.core.model.isYears
 
 data class MainUiState(
@@ -108,13 +109,18 @@ class MainViewModel(
 
     private fun setState(transform: (MainUiState) -> MainUiState) {
         val next = transform(_uiState.value)
-        val validationState = validateInputUseCase(
-            weightString = next.weight,
-            ageString = next.age,
-            ageUnit = next.ageUnit,
-            minMonths = next.minMonths,
-            minWeight = next.minWeight
-        )
+        // Do not validate against the default limits before the regimen data arrives.
+        val validationState = if (next.dosageRegimens.isEmpty()) {
+            ValidationState(isValid = true)
+        } else {
+            validateInputUseCase(
+                weightString = next.weight,
+                ageString = next.age,
+                ageUnit = next.ageUnit,
+                minMonths = next.minMonths,
+                minWeight = next.minWeight
+            )
+        }
         _uiState.value = next.copy(
             ageUnit = if (next.disableMonths) AgeUnit.YEARS else next.ageUnit,
             ageValidationError = validationState.errors.firstOrNull {
