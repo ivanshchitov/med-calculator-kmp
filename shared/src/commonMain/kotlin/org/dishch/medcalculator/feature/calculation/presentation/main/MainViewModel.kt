@@ -18,6 +18,7 @@ import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidateInput
 import org.dishch.medcalculator.feature.calculation.domain.model.CalculationResults
 import org.dishch.medcalculator.core.model.DosageRegimen
 import org.dishch.medcalculator.core.model.Medication
+import org.dishch.medcalculator.core.data.InitializationState
 import org.dishch.medcalculator.core.domain.preferences.PreferencesRepository
 import org.dishch.medcalculator.feature.medications.domain.usecase.GetMedicationByIdUseCase
 import org.dishch.medcalculator.feature.calculation.domain.usecase.ValidationError
@@ -35,7 +36,8 @@ data class MainUiState(
     val disableMonths: Boolean = minMonths.isYears(),
     val ageValidationError: ValidationError? = null,
     val weightValidationError: ValidationError? = null,
-    val isCalculationEnabled: Boolean = true
+    val isCalculationEnabled: Boolean = false,
+    val initializationError: Boolean = false
 )
 
 class MainViewModel(
@@ -43,7 +45,8 @@ class MainViewModel(
     private val calculateAndSaveUseCase: CalculateAndSaveUseCase,
     private val validateInputUseCase: ValidateInputUseCase,
     private val getMedicationByIdUseCase: GetMedicationByIdUseCase,
-    private val getDosageRegimensUseCase: GetDosageRegimensUseCase
+    private val getDosageRegimensUseCase: GetDosageRegimensUseCase,
+    private val initializationState: InitializationState
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MainUiState())
@@ -51,9 +54,14 @@ class MainViewModel(
 
     val isCalculationEnabled: StateFlow<Boolean> = _uiState
         .map { it.isCalculationEnabled }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     init {
+        viewModelScope.launch {
+            initializationState.failed.collectLatest { failed ->
+                setState { it.copy(initializationError = failed) }
+            }
+        }
         viewModelScope.launch {
             preferencesRepository.weight.collectLatest { weight ->
                 setState { it.copy(weight = weight.toString()) }
@@ -118,7 +126,9 @@ class MainViewModel(
                 it.code is ValidationErrorCode.InvalidWeightFormat ||
                 it.code is ValidationErrorCode.WeightTooLow
             },
-            isCalculationEnabled = validationState.isValid && next.selectedMedication != null
+            isCalculationEnabled = validationState.isValid &&
+                next.selectedMedication != null &&
+                next.dosageRegimens.isNotEmpty()
         )
     }
 

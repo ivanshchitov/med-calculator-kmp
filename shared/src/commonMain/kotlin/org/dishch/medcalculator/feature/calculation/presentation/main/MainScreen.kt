@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import medcalculator.shared.generated.resources.Res
 import medcalculator.shared.generated.resources.calculate
 import medcalculator.shared.generated.resources.dosage_calculation
+import medcalculator.shared.generated.resources.initialization_error
 import medcalculator.shared.generated.resources.mg_per_ml_format
 import org.dishch.medcalculator.feature.calculation.domain.model.CalculationResults
 import org.dishch.medcalculator.core.ui.components.PrimaryButton
@@ -108,6 +109,14 @@ fun MainScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(AppDimens.SpacingMedium)
         ) {
+
+            if (uiState.initializationError) {
+                Text(
+                    text = stringResource(Res.string.initialization_error),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
 
             uiState.selectedMedication?.let { medication ->
                 MedicationCard(

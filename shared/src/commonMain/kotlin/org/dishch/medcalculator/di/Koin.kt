@@ -1,5 +1,6 @@
 package org.dishch.medcalculator.di
 
+import org.dishch.medcalculator.core.data.InitializationState
 import org.dishch.medcalculator.core.di.coreModule
 import org.dishch.medcalculator.feature.calculation.di.calculationModule
 import org.dishch.medcalculator.feature.medications.di.medicationsModule
@@ -20,10 +21,12 @@ fun initKoin(appDeclaration: KoinAppDeclaration = {}) =
             platformModule()
         )
     }.koin.also { koin ->
+        val initializationState = koin.get<InitializationState>()
         MainScope().launch {
             runCatching {
                 initializePlatformData(koin)
             }.onFailure { error ->
+                initializationState.markFailed()
                 println("Platform initialization failed: ${error.stackTraceToString()}")
             }
         }

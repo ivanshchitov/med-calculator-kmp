@@ -23,14 +23,10 @@ val medicationRepositoryModule: Module = module {
 }
 
 suspend fun initializeNonWebData(koin: Koin) {
-    runCatching {
-        initializeDatabase(
-            database = koin.get<AppDatabase>(),
-            preferenceManager = koin.get<PreferenceManager>(),
-            jsonSource = koin.get(),
-            currentVersion = AppConfig.VERSION_CODE
-        ).getOrThrow()
-    }.onFailure { error ->
-        println("Database initialization failed: ${error.stackTraceToString()}")
-    }
+    initializeDatabase(
+        database = koin.get<AppDatabase>(),
+        preferenceManager = koin.get<PreferenceManager>(),
+        jsonSource = koin.get(),
+        currentVersion = AppConfig.VERSION_CODE
+    ).getOrThrow()
 }

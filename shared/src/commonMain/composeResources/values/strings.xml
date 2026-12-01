@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">MedCalculator</string>
     <string name="dosage_calculation">Dosage calculation</string>
+    <string name="initialization_error">Failed to load medication data</string>
     <string name="calculate">Calculate</string>
     <string name="patient_weight">Patient weight</string>
     <string name="patient_age">Patient age</string>

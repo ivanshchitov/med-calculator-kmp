@@ -1,5 +1,6 @@
 package org.dishch.medcalculator.core.di
 
+import org.dishch.medcalculator.core.data.InitializationState
 import org.dishch.medcalculator.core.data.locale.LocaleRepositoryImpl
 import org.dishch.medcalculator.core.data.medications.ResourcesMedicationJsonSource
 import org.dishch.medcalculator.core.data.preferences.PreferenceManager
@@ -12,6 +13,7 @@ import org.koin.dsl.module
 
 val coreModule = module {
     single { PreferenceManager(get()) }
+    single { InitializationState() }
     single<LocaleRepository> { LocaleRepositoryImpl() }
     single<MedicationJsonSource> { ResourcesMedicationJsonSource() }
     single {
