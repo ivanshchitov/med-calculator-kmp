@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
-import medcalculator.shared.generated.resources.Res
+import org.dishch.medcalculator.core.domain.medications.MedicationJsonSource
 import org.dishch.medcalculator.feature.medications.data.local.DosageRegimenJson
 import org.dishch.medcalculator.feature.medications.data.local.MedicationJson
 import org.dishch.medcalculator.feature.medications.data.local.MedicationsDataJson
@@ -15,10 +15,10 @@ import org.dishch.medcalculator.feature.medications.domain.model.Medication
 import org.dishch.medcalculator.feature.medications.domain.model.Route
 import org.dishch.medcalculator.core.domain.locale.LocaleRepository
 import org.dishch.medcalculator.feature.medications.domain.repository.MedicationRepository
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 class WebMedicationRepository(
-    private val localeRepository: LocaleRepository
+    private val localeRepository: LocaleRepository,
+    private val jsonSource: MedicationJsonSource
 ) : MedicationRepository {
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -40,13 +40,10 @@ class WebMedicationRepository(
         emit(loadData().medications.firstOrNull { it.id == medicationId }?.toDomain(language))
     }
 
-    @OptIn(ExperimentalResourceApi::class)
     private suspend fun loadData(): MedicationsDataJson {
         cachedData?.let { return it }
 
-        val loaded = json.decodeFromString<MedicationsDataJson>(
-            Res.readBytes("files/medications.json").decodeToString()
-        )
+        val loaded = json.decodeFromString<MedicationsDataJson>(jsonSource.readText())
 
         return mutex.withLock {
             cachedData ?: loaded.also { cachedData = it }
