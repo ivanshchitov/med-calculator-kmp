@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">МедКалькулятор</string>
     <string name="dosage_calculation">Расчет дозировки</string>
+    <string name="initialization_error">Не удалось загрузить данные о препаратах</string>
     <string name="calculate">Рассчитать</string>
     <string name="patient_weight">Масса тела пациента</string>
     <string name="patient_age">Возраст пациента</string>
